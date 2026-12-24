@@ -1,0 +1,24 @@
+{
+  "name": "tawkit-ma",
+  "version": "1.0.0",
+  "description": "تطبيق شاشة المساجد والمنازل للمغرب - مواقيت الصلاة والأذكار دون إنترنت وبدون إعلانات (Offline-first PWA)",
+  "private": true,
+  "scripts": {
+    "serve": "npx --yes serve . -l 8080",
+    "cap:init": "npx @capacitor/cli sync android",
+    "cap:open": "npx @capacitor/cli open android",
+    "copy:web": "node packaging/copy-web.js"
+  },
+  "keywords": [
+    "morocco",
+    "prayer-times",
+    "mosque",
+    "android-tv",
+    "pwa",
+    "offline-first"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^9.2.1"
+  }
+}

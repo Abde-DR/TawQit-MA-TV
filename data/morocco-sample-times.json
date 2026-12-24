@@ -1,0 +1,322 @@
+{
+  "metadata": {
+    "country": "Morocco",
+    "authority": "وزارة الأوقاف والشؤون الإسلامية",
+    "timezone": "Africa/Casablanca",
+    "default_utc_offset": "+01:00",
+    "note": "مواقيت تجريبية مخصصة للعرض والتطوير - يُرجى تحديثها أو حسابها فلكياً أو ربطها بالملف السنوي الرسمي للإنتاج",
+    "iqama_offset_minutes": {
+      "fajr": 20,
+      "dhuhr": 15,
+      "asr": 15,
+      "maghrib": 5,
+      "isha": 15
+    }
+  },
+  "cities": [
+    {
+      "id": "rabat",
+      "name": {
+        "ar": "الرباط",
+        "fr": "Rabat",
+        "tzm": "ⵕⵕⴱⴰⵟ"
+      },
+      "region": "الرباط - سلا - القنيطرة",
+      "lat": 34.0209,
+      "lng": -6.8416,
+      "sample_times": {
+        "fajr": "06:48",
+        "sunrise": "08:16",
+        "dhuhr": "13:26",
+        "asr": "16:12",
+        "maghrib": "18:31",
+        "isha": "19:52"
+      }
+    },
+    {
+      "id": "casablanca",
+      "name": {
+        "ar": "الدار البيضاء",
+        "fr": "Casablanca",
+        "tzm": "ⵜⵉⴳⵎⵎⵉ ⵜⵓⵎⵍⵉⵍⵜ"
+      },
+      "region": "الدار البيضاء - سطات",
+      "lat": 33.5731,
+      "lng": -7.5898,
+      "sample_times": {
+        "fajr": "06:50",
+        "sunrise": "08:18",
+        "dhuhr": "13:29",
+        "asr": "16:16",
+        "maghrib": "18:36",
+        "isha": "19:56"
+      }
+    },
+    {
+      "id": "marrakech",
+      "name": {
+        "ar": "مراكش",
+        "fr": "Marrakech",
+        "tzm": "ⵎⵕⵕⴰⴽⵛ"
+      },
+      "region": "مراكش - آسفي",
+      "lat": 31.6295,
+      "lng": -7.9811,
+      "sample_times": {
+        "fajr": "06:47",
+        "sunrise": "08:14",
+        "dhuhr": "13:31",
+        "asr": "16:22",
+        "maghrib": "18:43",
+        "isha": "20:01"
+      }
+    },
+    {
+      "id": "fes",
+      "name": {
+        "ar": "فاس",
+        "fr": "Fès",
+        "tzm": "ⴼⴰⵙ"
+      },
+      "region": "فاس - مكناس",
+      "lat": 34.0181,
+      "lng": -5.0078,
+      "sample_times": {
+        "fajr": "06:40",
+        "sunrise": "08:09",
+        "dhuhr": "13:19",
+        "asr": "16:05",
+        "maghrib": "18:24",
+        "isha": "19:45"
+      }
+    },
+    {
+      "id": "tangier",
+      "name": {
+        "ar": "طنجة",
+        "fr": "Tanger",
+        "tzm": "ⵟⴰⵏⵊⴰ"
+      },
+      "region": "طنجة - تطوان - الحسيمة",
+      "lat": 35.7595,
+      "lng": -5.834,
+      "sample_times": {
+        "fajr": "06:48",
+        "sunrise": "08:19",
+        "dhuhr": "13:22",
+        "asr": "16:04",
+        "maghrib": "18:22",
+        "isha": "19:45"
+      }
+    },
+    {
+      "id": "agadir",
+      "name": {
+        "ar": "أكادير",
+        "fr": "Agadir",
+        "tzm": "ⴰⴳⴰⴷⵉⵔ"
+      },
+      "region": "سوس - ماسة",
+      "lat": 30.4278,
+      "lng": -9.5981,
+      "sample_times": {
+        "fajr": "06:51",
+        "sunrise": "08:16",
+        "dhuhr": "13:37",
+        "asr": "16:31",
+        "maghrib": "18:53",
+        "isha": "20:10"
+      }
+    },
+    {
+      "id": "oujda",
+      "name": {
+        "ar": "وجدة",
+        "fr": "Oujda",
+        "tzm": "ⵡⵓⵊⴷⴰ"
+      },
+      "region": "الشرق",
+      "lat": 34.6814,
+      "lng": -1.9086,
+      "sample_times": {
+        "fajr": "06:29",
+        "sunrise": "07:59",
+        "dhuhr": "13:06",
+        "asr": "15:50",
+        "maghrib": "18:09",
+        "isha": "19:31"
+      }
+    },
+    {
+      "id": "beni_mellal",
+      "name": {
+        "ar": "بني ملال",
+        "fr": "Béni Mellal",
+        "tzm": "ⴰⵢⵜ ⵎⵍⵍⴰⵍ"
+      },
+      "region": "بني ملال - خنيفرة",
+      "lat": 32.3373,
+      "lng": -6.3498,
+      "sample_times": {
+        "fajr": "06:42",
+        "sunrise": "08:10",
+        "dhuhr": "13:24",
+        "asr": "16:13",
+        "maghrib": "18:34",
+        "isha": "19:53"
+      }
+    },
+    {
+      "id": "errachidia",
+      "name": {
+        "ar": "الرشيدية",
+        "fr": "Errachidia",
+        "tzm": "ⵉⵎⵜⵖⵔⵏ"
+      },
+      "region": "درعة - تافيلالت",
+      "lat": 31.9314,
+      "lng": -4.4244,
+      "sample_times": {
+        "fajr": "06:34",
+        "sunrise": "08:01",
+        "dhuhr": "13:16",
+        "asr": "16:07",
+        "maghrib": "18:28",
+        "isha": "19:46"
+      }
+    },
+    {
+      "id": "guelmim",
+      "name": {
+        "ar": "كلميم",
+        "fr": "Guelmim",
+        "tzm": "ⴳⵯⵍⵎⵉⵎ"
+      },
+      "region": "كلميم - واد نون",
+      "lat": 28.987,
+      "lng": -10.0574,
+      "sample_times": {
+        "fajr": "06:50",
+        "sunrise": "08:13",
+        "dhuhr": "13:39",
+        "asr": "16:36",
+        "maghrib": "18:59",
+        "isha": "20:14"
+      }
+    },
+    {
+      "id": "laayoune",
+      "name": {
+        "ar": "العيون",
+        "fr": "Laâyoune",
+        "tzm": "ⵍⵄⵢⵓⵏ"
+      },
+      "region": "العيون - الساقية الحمراء",
+      "lat": 27.1536,
+      "lng": -13.2033,
+      "sample_times": {
+        "fajr": "06:58",
+        "sunrise": "08:20",
+        "dhuhr": "13:52",
+        "asr": "16:52",
+        "maghrib": "19:16",
+        "isha": "20:30"
+      }
+    },
+    {
+      "id": "dakhla",
+      "name": {
+        "ar": "الداخلة",
+        "fr": "Dakhla",
+        "tzm": "ⴷⴷⴰⵅⵍⴰ"
+      },
+      "region": "الداخلة - وادي الذهب",
+      "lat": 23.6848,
+      "lng": -15.957,
+      "sample_times": {
+        "fajr": "07:03",
+        "sunrise": "08:21",
+        "dhuhr": "14:03",
+        "asr": "17:09",
+        "maghrib": "19:35",
+        "isha": "20:46"
+      }
+    },
+    {
+      "id": "meknes",
+      "name": {
+        "ar": "مكناس",
+        "fr": "Meknès",
+        "tzm": "ⵎⴽⵏⴰⵙ"
+      },
+      "region": "فاس - مكناس",
+      "lat": 33.8935,
+      "lng": -5.5473,
+      "sample_times": {
+        "fajr": "06:43",
+        "sunrise": "08:11",
+        "dhuhr": "13:21",
+        "asr": "16:07",
+        "maghrib": "18:27",
+        "isha": "19:47"
+      }
+    },
+    {
+      "id": "tetouan",
+      "name": {
+        "ar": "تطوان",
+        "fr": "Tétouan",
+        "tzm": "ⵜⵉⵟⵟⴰⵡⵉⵏ"
+      },
+      "region": "طنجة - تطوان - الحسيمة",
+      "lat": 35.5889,
+      "lng": -5.3626,
+      "sample_times": {
+        "fajr": "06:46",
+        "sunrise": "08:16",
+        "dhuhr": "13:20",
+        "asr": "16:02",
+        "maghrib": "18:21",
+        "isha": "19:43"
+      }
+    },
+    {
+      "id": "safi",
+      "name": {
+        "ar": "آسفي",
+        "fr": "Safi",
+        "tzm": "ⴰⵙⴼⵉ"
+      },
+      "region": "مراكش - آسفي",
+      "lat": 32.2994,
+      "lng": -9.2372,
+      "sample_times": {
+        "fajr": "06:54",
+        "sunrise": "08:21",
+        "dhuhr": "13:36",
+        "asr": "16:25",
+        "maghrib": "18:46",
+        "isha": "20:05"
+      }
+    },
+    {
+      "id": "ouarzazate",
+      "name": {
+        "ar": "ورزازات",
+        "fr": "Ouarzazate",
+        "tzm": "ⵡⴰⵔⵣⴰⵣⴰⵜ"
+      },
+      "region": "درعة - تافيلالت",
+      "lat": 30.9335,
+      "lng": -6.937,
+      "sample_times": {
+        "fajr": "06:42",
+        "sunrise": "08:08",
+        "dhuhr": "13:26",
+        "asr": "16:19",
+        "maghrib": "18:41",
+        "isha": "19:58"
+      }
+    }
+  ]
+}

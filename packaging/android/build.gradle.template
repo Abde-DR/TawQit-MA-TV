@@ -1,0 +1,51 @@
+// Tawkit-MA — Gradle Configuration Template (Android 5.0–14 & ARM64 Android 15/16)
+// Copy these values into android/app/build.gradle and android/variables.gradle after `npx cap add android`.
+
+ext {
+    minSdkVersion = 21       // Android 5.0 Lollipop (old phones, tablets, Android TV boxes)
+    compileSdkVersion = 35   // Upgrade to 36 when Android 16 SDK is installed
+    targetSdkVersion = 35    // Supports Android 15 (set 36 for Android 16)
+}
+
+android {
+    namespace "ma.tawkit.display"
+    compileSdk rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        applicationId "ma.tawkit.display"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0.0"
+
+        // Support legacy 32-bit Android 5–14 boxes AND modern 64-bit Android 15/16 devices
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+        }
+    }
+
+    // Optional: split APKs for smaller downloads on 2GB RAM TV Boxes
+    splits {
+        abi {
+            enable true
+            reset()
+            include "armeabi-v7a", "arm64-v8a"
+            universalApk true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // Ensure 16 KB page-size alignment compatibility for Android 15/16 ARM64
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+}

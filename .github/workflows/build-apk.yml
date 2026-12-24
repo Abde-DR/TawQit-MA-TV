@@ -28,8 +28,10 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      - name: Install Capacitor & Add Android
+      - name: Prepare www directory & Add Android
         run: |
+          mkdir -p www
+          cp -r index.html manifest.json sw.js css js data assets www/ 2>/dev/null || true
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           if [ ! -d "android" ]; then
             npx cap add android

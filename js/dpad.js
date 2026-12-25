@@ -1,5 +1,7 @@
-/* Tawkit-MA â€” TV Remote / D-Pad & Keyboard Navigation Manager
+/* Tawkit-MA — TV Remote / D-Pad & Keyboard Navigation Manager
  * Handles ArrowUp / ArrowDown / ArrowLeft / ArrowRight, Enter/OK, Escape/Back.
+ * Also handles Android TV keyCode mappings: 19=DPAD_UP, 20=DPAD_DOWN, 21=DPAD_LEFT, 22=DPAD_RIGHT,
+ * 23=BACK, 66=ENTER, 4=NAVIGATION_HOME.
  * Keeps focus neatly trapped inside open modals for Android TV 10-foot UX.
  */
 (function (global) {
@@ -8,8 +10,8 @@
   const FOCUSABLE_SELECTOR = [
     'button:not([disabled])',
     'select:not([disabled])',
-    'input:not([disabled]):not([type="hidden"])',
-    '[tabindex="0"]'
+    'input:not([disabled]):not([type= hidden])',
+    '[tabindex=0]'
   ].join(',');
 
   function isVisible(el) {
@@ -61,19 +63,20 @@
       let primary = 0;
       let ortho = 0;
 
-      if (key === 'ArrowRight') {
+      // Map both Arrow keys AND Android keyCodes
+      if (key === 'ArrowRight' || key === '22') {
         if (dx <= 6) continue;
         primary = dx;
         ortho = Math.abs(dy);
-      } else if (key === 'ArrowLeft') {
+      } else if (key === 'ArrowLeft' || key === '21') {
         if (dx >= -6) continue;
         primary = -dx;
         ortho = Math.abs(dy);
-      } else if (key === 'ArrowDown') {
+      } else if (key === 'ArrowDown' || key === '20') {
         if (dy <= 6) continue;
         primary = dy;
         ortho = Math.abs(dx);
-      } else if (key === 'ArrowUp') {
+      } else if (key === 'ArrowUp' || key === '19') {
         if (dy >= -6) continue;
         primary = -dy;
         ortho = Math.abs(dx);
@@ -103,9 +106,10 @@
       items[0].focus();
       return;
     }
-    const dir = (key === 'ArrowDown' || key === 'ArrowRight') ? 1 : -1;
+    const dir = (key === 'ArrowDown' || key === 'ArrowRight' || key === '20' || key === '22') ? 1 : -1;
     const nextIdx = (idx + dir + items.length) % items.length;
     items[nextIdx].focus();
+    }
   }
 
   function init(callbacks) {
@@ -113,6 +117,7 @@
 
     document.addEventListener('keydown', (event) => {
       const key = event.key;
+      const code = event.keyCode;
       const active = document.activeElement;
       const tag = active ? active.tagName.toUpperCase() : '';
       const inputType = active && active.type ? active.type.toLowerCase() : '';
@@ -135,7 +140,7 @@
       }
 
       // Back / Escape handling (TV remote back button sends Escape or Backspace or BrowserBack)
-      if (key === 'Escape' || key === 'BrowserBack' || (key === 'Backspace' && !isTextEditing && !isNumberInput)) {
+      if (key === 'Escape' || key === 'BrowserBack' || (key === 'Backspace' && !isTextEditing && !isNumberInput) || code === 23) {
         const handled = typeof cb.onBack === 'function' ? cb.onBack() : false;
         if (handled) {
           event.preventDefault();
@@ -143,8 +148,9 @@
         }
       }
 
-      // Arrow keys handling
-      if (key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
+      // Arrow keys handling (including Android keyCodes 19-22)
+      if (key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight' ||
+          code === 19 || code === 20 || code === 21 || code === 22) {
         // Allow native editing on text cursor movement
         if (isTextEditing && (key === 'ArrowLeft' || key === 'ArrowRight')) {
           return;
@@ -168,7 +174,7 @@
       }
 
       // Enter/OK activation for custom focusable buttons/cards
-      if (key === 'Enter' || key === 'OK' || key === 'Select') {
+      if (key === 'Enter' || key === 'OK' || key === 'Select' || code === 66) {
         if (active && active.getAttribute('role') === 'tab') {
           event.preventDefault();
           active.click();

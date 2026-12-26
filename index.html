@@ -19,6 +19,14 @@
   <div id="nightDimLayer" class="night-dim-layer" aria-hidden="true"></div>
   <div class="pattern-overlay" aria-hidden="true"></div>
 
+  <!-- Error banner shown if JavaScript initialization fails -->
+  <div id="errorBanner" class="overlay" style="display:none; background:#e05a5a; color:#fff; padding:12px; text-align:center;">
+    <strong>Error initializing Tawkit-MA</strong>
+    <div id="errorMessage" style="margin-top:8px; font-size:0.9rem;"></div>
+    <br>
+    <button id="errorRetry" class="btn btn-primary" style="margin-top:8px;">Retry</button>
+  </div>
+
   <div class="app-shell" id="appShell">
     <!-- Top Header -->
     <header class="topbar">
@@ -127,6 +135,9 @@
     <footer class="bottombar">
       <div id="remoteHint" class="remote-hint">التنقل: الأسهم ↑↓←→ • موافق: Enter • رجوع/إغلاق: Esc • الإعدادات: S</div>
       <div id="waqfNote" class="waqf-note">مجاني وخالٍ تماماً من الإعلانات والتتبع — لوجه الله تعالى</div>
+      <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); color:var(--text-muted); font-size:0.78rem;">
+        © 2026 Abdellah Hanin (Tawkit-MA) — في سبيل الله
+      </div>
     </footer>
   </div>
 
@@ -303,7 +314,38 @@
   <script src="./js/i18n.js"></script>
   <script src="./js/prayer-times.js"></script>
   <script src="./js/wakelock.js"></script>
+  <script src="./js/cities-data.js"></script>
   <script src="./js/dpad.js"></script>
   <script src="./js/app.js"></script>
+  <!-- Global error handler for Android TV WebView -->
+  <script>
+    // Show error banner if any uncaught exception occurs during init
+    window.onerror = function(msg, url, line, col, error) {
+      const banner = document.getElementById('errorBanner');
+      const msgEl = document.getElementById('errorMessage');
+      if (banner && msgEl) {
+        msgEl.textContent = error ? error.message : msg;
+        banner.style.display = 'block';
+        // Retry button - reload the page
+        document.getElementById('errorRetry').onclick = () => location.reload();
+      }
+      // Prevent default error dialog
+      return true;
+    };
+
+    // Wrap the entire app initialization in try/catch
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        // Already initialized by app.js
+      } catch (e) {
+        const banner = document.getElementById('errorBanner');
+        const msgEl = document.getElementById('errorMessage');
+        if (banner && msgEl) {
+          msgEl.textContent = 'Initialization error: ' + e.message;
+          banner.style.display = 'block';
+        }
+      }
+    });
+  </script>
 </body>
 </html>

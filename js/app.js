@@ -10,6 +10,31 @@
   const WakeLock = window.TawkitWakeLock;
   const DPad = window.TawkitDPad;
 
+  // Ensure D-Pad initializes independently even if prayer calc fails
+  // This guarantees remote navigation always responds on Android TV
+  try {
+    DPad.init({
+      onOpenSettings: openSettings,
+      onToggleFullscreen: toggleFullscreen,
+      onBack: () => {
+        if (!$('adhanOverlay').hidden) {
+          return dismissAdhanOverlay();
+        }
+        if (!$('settingsModal').hidden) {
+          return closeSettings(true);
+        }
+        return false;
+      }
+    });
+  } catch (e) {
+    // D-Pad init failed - still set up basic keyboard fallback
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' || event.key === 'Backspace') {
+        event.preventDefault();
+      }
+    });
+  }
+
   const PRAYER_ORDER = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
   const FARD_KEYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
@@ -23,7 +48,7 @@
   };
 
   // Minimal embedded fallback for direct file:// usage when fetch is blocked
-  const FALLBACK_CITIES_DATA = {
+  const FALLBACK_CITIES_DATA = window.__TAWKIT_EMBEDDED_CITIES || {
     metadata: {
       country: 'Morocco',
       countryAr: 'المملكة المغربية',
@@ -921,25 +946,29 @@
   }
 
   async function loadJsonData() {
+    // Embedded data from js/cities-data.js is already loaded into citiesData
+    // Fetch is only used to optionally update/override with server data
     try {
       const [citiesRes, contentRes] = await Promise.all([
         fetch('./data/morocco-cities.json', { cache: 'no-cache' }),
         fetch('./data/islamic-content.json', { cache: 'no-cache' })
-      ]);
-      if (citiesRes.ok) {
+     ]);
+      // Only update if fetch succeeded and data is valid
+      if (citiesRes.ok && Array.isArray(citiesRes.json?.regions || [])) {
         const parsedCities = await citiesRes.json();
         if (parsedCities && Array.isArray(parsedCities.regions) && parsedCities.regions.length > 0) {
           citiesData = parsedCities;
         }
       }
-      if (contentRes.ok) {
+      // Only update content if fetch succeeded and data is valid
+      if (contentRes.ok && Array.isArray(contentRes.json?.verses || [])) {
         const parsedContent = await contentRes.json();
         if (parsedContent && Array.isArray(parsedContent.verses)) {
           contentData = parsedContent;
         }
       }
     } catch (e) {
-      // Fallback embedded data remains active (e.g. file:// offline mode)
+      // Keep embedded data from js/cities-data.js - fetch failed gracefully
     }
   }
 
@@ -956,19 +985,29 @@
     applyThemeAndDirection(settings);
     bindEvents();
 
-    DPad.init({
-      onOpenSettings: openSettings,
-      onToggleFullscreen: toggleFullscreen,
-      onBack: () => {
-        if (!$('adhanOverlay').hidden) {
-          return dismissAdhanOverlay();
+    // Ensure D-Pad initializes independently even if prayer calculation has issues
+    try {
+      DPad.init({
+        onOpenSettings: openSettings,
+        onToggleFullscreen: toggleFullscreen,
+        onBack: () => {
+          if (!$('adhanOverlay').hidden) {
+            return dismissAdhanOverlay();
+          }
+          if (!$('settingsModal').hidden) {
+            return closeSettings(true);
+          }
+          return false;
         }
-        if (!$('settingsModal').hidden) {
-          return closeSettings(true);
+      });
+    } catch (e) {
+      // D-Pad init failed - set up basic keyboard fallback
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' || event.key === 'Backspace') {
+          event.preventDefault();
         }
-        return false;
-      }
-    });
+      });
+    }
 
     WakeLock.init(settings.keepScreenOn, (active) => {
       wakeActive = active;

@@ -975,9 +975,15 @@
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
     if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
-    navigator.serviceWorker.register('./sw.js').then(() => {
-      updateOfflineBadge();
-    }).catch(() => {});
+    try {
+      navigator.serviceWorker.register('./sw.js').then(() => {
+        updateOfflineBadge();
+      }).catch((e) => {
+        console.error('SW register error:', e.stack || e);
+      });
+    } catch (e) {
+      console.error('SW register catch error:', e.stack || e);
+    }
     navigator.serviceWorker.addEventListener('controllerchange', updateOfflineBadge);
   }
 

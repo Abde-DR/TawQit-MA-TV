@@ -4,152 +4,129 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0f2c27">
-  <meta name="description" content="تطبيق شاشة المساجد والمنازل للمغرب - مواقيت الصلاة، العد التنازلي للإقامة، الآيات، الأحاديث والأذكار دون إنترنت وبدون إعلانات أو تتبع.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="color-scheme" content="dark light">
-  <title>توقيت المغرب - Tawkit-MA</title>
+  <meta name="description" content="تطبيق شاشة المساجد والمنازل للمغرب - مواقيت الصلاة، الآيات والأذكار دون إنترنت وبدون إعلانات">
+  <title>توقيت المغرب - TawQit-MA</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
-  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-  <div id="nightDimLayer" class="night-dim-layer" aria-hidden="true"></div>
-  <div class="pattern-overlay" aria-hidden="true"></div>
 
-  <!-- Error banner shown if JavaScript initialization fails -->
-  <div id="errorBanner" class="overlay" style="display:none; background:#e05a5a; color:#fff; padding:12px; text-align:center;">
-    <strong>Error initializing TawQit-MA</strong>
-    <div id="errorMessage" style="margin-top:8px; font-size:0.9rem;"></div>
-    <br>
-    <button id="errorRetry" class="btn btn-primary" style="margin-top:8px;">Retry</button>
-  </div>
-
-  <!-- Update notification banner - D-Pad compatible -->
-  <div id="updateBanner" class="overlay" style="display:none; background:var(--accent); color:var(--accent-text); padding:14px 20px; border-radius:var(--radius-sm); font-size:clamp(0.85rem, 2vw, 1rem); font-weight:700; text-align:center; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:2000; min-width:260px; word-wrap:break-word;">
-    <strong id="updateBannerTitle">تطبيق TawQit-MA: يوجد تحديث جديد متاح</strong><br>
-    <span id="updateBannerNotes"></span><br>
-    <button id="updateBtnOK" style="margin:6px 8px 6px auto; padding:6px 12px; font-size:0.88rem; font-weight:700;">موافق (OK)</button>
-    <button id="updateBtnBack" style="padding:6px 12px; font-size:0.88rem; font-weight:700;">خلف (Back)</button>
-  </div>
-
-  <div class="app-shell" id="appShell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
-            <rect x="14" y="14" width="36" height="36" rx="4" stroke="currentColor" stroke-width="3"/>
-            <rect x="14" y="14" width="36" height="36" rx="4" stroke="currentColor" stroke-width="3" transform="rotate(45 32 32)"/>
-            <path d="M35 20a12 12 0 1 0 8.5 19.5A9.5 9.5 0 1 1 35 20z" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <h1 id="mosqueTitle" class="brand-title">توقيت المغرب</h1>
-          <p id="locationSubtitle" class="brand-subtitle">الرباط • الرباط - سلا - القنيطرة</p>
-        </div>
+  <!-- ===== شريط الحالة العلوي ===== -->
+  <header class="topbar" aria-label="الشريط العلوي">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+          <rect x="14" y="14" width="36" height="36" rx="4" stroke="currentColor" stroke-width="3"/>
+          <rect x="14" y="14" width="36" height="36" rx="4" stroke="currentColor" stroke-width="3" transform="rotate(45 32 32)"/>
+          <path d="M35 20a12 12 0 1 0 8.5 19.5A9.5 9.5 0 1 1 35 20z" fill="currentColor"/>
+        </svg>
       </div>
-
-      <div class="dates-box" aria-live="polite">
-        <div id="hijriDate" class="date-hijri">—</div>
-        <div id="gregDate" class="date-greg">—</div>
+      <div class="brand-text">
+        <h1 id="mosqueTitle" class="brand-title">توقيت المغرب</h1>
+        <p id="locationSubtitle" class="brand-subtitle">الرباط • الرباط - سلا - القنيطرة</p>
       </div>
+    </div>
 
-      <div class="topbar-right">
-        <div class="status-badges">
-          <span id="tzBadge" class="badge badge-tz">GMT+1</span>
-          <span id="offlineBadge" class="badge badge-offline">دون إنترنت</span>
-          <span id="wakeBadge" class="badge badge-wake">الشاشة مضاءة</span>
-        </div>
-        <div class="header-actions">
-          <button type="button" id="fullscreenBtn" class="icon-btn" aria-label="ملء الشاشة" title="ملء الشاشة (F)">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
-            </svg>
+    <div class="dates-box" aria-live="polite">
+      <div id="hijriDate" class="date-hijri">—</div>
+      <div id="gregDate" class="date-greg">—</div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="status-badges">
+        <span id="tzBadge" class="badge badge-tz">GMT+1</span>
+        <span id="offlineBadge" class="badge badge-offline">دون إنترنت</span>
+        <span id="wakeBadge" class="badge badge-wake">الشاشة مضاءة</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="fullscreenBtn" class="icon-btn" aria-label="ملء الشاشة" title="ملء الشاشة (F)">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
             <span class="btn-label" id="fullscreenBtnLabel">ملء الشاشة</span>
-          </button>
-          <button type="button" id="settingsBtn" class="icon-btn icon-btn-primary" aria-label="الإعدادات" title="الإعدادات (S)">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-            </svg>
+          </svg>
+        </button>
+        <button type="button" id="settingsBtn" class="icon-btn icon-btn-primary" aria-label="الإعدادات" title="الإعدادات (S)">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
             <span class="btn-label" id="settingsBtnLabel">الإعدادات</span>
-          </button>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== المحتوى الرئيسي ===== -->
+  <main class="main-content">
+
+    <!-- الساعة والعد التنازلي -->
+    <section class="hero-grid" aria-label="الساعة والعد التنازلي">
+      <div class="card clock-card">
+        <div class="clock-display" dir="ltr">
+          <span id="clockTime" class="clock-time">--:--</span>
+          <div class="clock-side">
+            <span id="clockSeconds" class="clock-seconds">--</span>
+            <span id="clockPeriod" class="clock-period" hidden></span>
+          </div>
+        </div>
+        <div id="clockMeta" class="clock-meta">
+          <span id="rtcBadge" class="rtc-pill" hidden>RTC 0m</span>
+          <span id="methodLine" class="method-line">وزارة الأوقاف والشؤون الإسلامية المغربية</span>
         </div>
       </div>
-    </header>
 
-    <!-- Main Dashboard -->
-    <main class="main-content">
-      <section class="hero-grid" aria-label="الساعة والعد التنازلي">
-        <!-- Digital Clock -->
-        <div class="card clock-card">
-          <div class="clock-display" dir="ltr">
-            <span id="clockTime" class="clock-time">--:--</span>
-            <div class="clock-side">
-              <span id="clockSeconds" class="clock-seconds">--</span>
-              <span id="clockPeriod" class="clock-period" hidden></span>
-            </div>
-          </div>
-          <div id="clockMeta" class="clock-meta">
-            <span id="rtcBadge" class="rtc-pill" hidden>RTC 0m</span>
-            <span id="methodLine" class="method-line">وزارة الأوقاف والشؤون الإسلامية المغربية</span>
-          </div>
+      <!-- بطاقة الصلاة القادمة -->
+      <div id="countdownCard" class="card countdown-card">
+        <div class="countdown-header">
+          <span id="countdownLabel" class="countdown-label">الصلاة القادمة</span>
+          <span id="countdownPrayer" class="countdown-prayer">—</div>
         </div>
-
-        <!-- Countdown / Iqamah Card -->
-        <div id="countdownCard" class="card countdown-card">
-          <div class="countdown-header">
-            <span id="countdownLabel" class="countdown-label">الصلاة القادمة</span>
-            <span id="countdownPrayer" class="countdown-prayer">—</span>
-          </div>
-          <div id="countdownTimer" class="countdown-timer" dir="ltr">00:00:00</div>
-          <div class="progress-track" aria-hidden="true">
-            <div id="countdownProgress" class="progress-fill" style="width: 0%;"></div>
-          </div>
-          <div id="countdownMeta" class="countdown-meta">—</div>
+        <div id="countdownTimer" class="countdown-timer" dir="ltr">00:00:00</div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="countdownProgress" class="progress-fill" style="width: 0%;"></div>
         </div>
-      </section>
+        <div id="countdownMeta" class="countdown-meta">—</div>
+      </div>
+    </section>
 
-      <!-- Prayer Times Strip -->
-      <section class="prayers-section" aria-label="مواقيت الصلاة">
-        <div id="prayersGrid" class="prayers-grid">
-          <!-- Populated dynamically by js/app.js -->
-        </div>
-      </section>
+    <!-- بطاقات الصلوات -->
+    <section class="prayers-section" aria-label="مواقيت الصلاة">
+      <div id="prayersGrid" class="prayers-grid">
+        <!-- populate dynamically by js/app.js -->
+      </div>
+    </section>
 
-      <!-- Islamic Content Carousel -->
-      <section class="card content-card" aria-live="polite">
-        <div class="content-header">
-          <span id="contentTypeBadge" class="content-type-badge">آية قرآنية</span>
-          <button type="button" id="nextContentBtn" class="content-next-btn" aria-label="التالي" title="تبديل المحتوى">
-            <span id="contentCounter" class="content-counter" dir="ltr">1 / 1</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="23 4 23 10 17 10"/>
-              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-            </svg>
+    <!-- المحتوى الإيماني -->
+    <section class="card content-card" aria-live="polite">
+      <div class="content-header">
+        <span id="contentTypeBadge" class="content-type-badge">آية قرآنية</span>
+        <button type="button" id="nextContentBtn" class="content-next-btn" aria-label="التالي" title="تبديل المحتوى">
+          <span id="contentCounter" class="content-counter" dir="ltr">1 / 1</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
           </button>
         </div>
         <blockquote id="contentText" class="content-text">
           إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا
         </blockquote>
         <div id="contentSource" class="content-source">سورة النساء — الآية 103</div>
-      </section>
-    </main>
-
-    <!-- Bottom Remote Hint -->
-    <footer class="bottombar">
-      <div id="remoteHint" class="remote-hint">التنقل: الأسهم ↑↓←→ • موافق: Enter • رجوع/إغلاق: Esc • الإعدادات: S</div>
-      <div id="waqfNote" class="waqf-note">مجاني وخالٍ تماماً من الإعلانات والتتبع — لوجه الله تعالى</div>
-      <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); color:var(--text-muted); font-size:0.78rem;">
-        © 2026 Abdellah Hanin (Tawkit-MA) — في سبيل الله
       </div>
-    </footer>
-  </div>
+    </section>
 
-  <!-- Calm Adhan / Prayer-Time Alert Overlay -->
+  </main>
+
+  <!-- ===== شريط السفلي ===== -->
+  <footer class="bottombar">
+    <div id="remoteHint" class="remote-hint">التنقل: الأسهم ↑↓←→ • موافق: Enter • رجوع/إغلاق: Esc • الإعدادات: S</div>
+    <div id="waqfNote" class="waqf-note">مجاني وخالٍ تماماً من الإعلانات والتتبع — لوجه الله تعالى</div>
+    <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); color:var(--text-muted); font-size:0.78rem;">
+      © 2026 Abdellah Hanin (TawQit-MA) — في سبيل الله
+    </div>
+  </footer>
+
+  <!-- تنبيه الأذان -->
   <div id="adhanOverlay" class="overlay adhan-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="adhanTitle">
     <div class="adhan-dialog">
       <div class="adhan-emblem" aria-hidden="true">
@@ -171,14 +148,40 @@
     </div>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- تحميل الملفات JS -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/prayer-times.js"></script>
+  <script src="./js/wakelock.js"></script>
+  <script src="./js/cities-data.js"></script>
+  <script src="./js/dpad.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/updater.js"></script>
+
+  <!-- ===== خطأ غير متوقع ===== -->
+  <div id="errorBanner" class="overlay" style="display:none; background:#e05a5a; color:#fff; padding:16px; text-align:center; position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:3000; min-width:280px; word-wrap:break-word;">
+    <strong id="errorTitle">Error initializing TawQit-MA</strong>
+    <div id="errorMessage" style="margin-top:8px; font-size:0.9rem; line-height:1.4;"></div>
+    <br>
+    <button id="errorRetry" class="btn btn-primary" style="margin-top:8px;">Retry</button>
+    <div id="errorStack" style="margin-top:12px; font-size:0.75rem; color:#ffd166; background:#0a141d; padding:10px; border-radius:6px; overflow:auto; max-height:200px; text-align:left;"></div>
+  </div>
+
+  <!-- تنبيه التحديث -->
+  <div id="updateBanner" class="overlay" style="display:none; background:var(--accent); color:var(--accent-text); padding:14px 20px; border-radius:var(--radius-sm); font-size:clamp(0.85rem, 2vw, 1rem); font-weight:700; text-align:center; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:2000; min-width:260px; word-wrap:break-word;">
+    <strong id="updateBannerTitle">تطبيق TawQit-MA: يوجد تحديث جديد متاح</strong><br>
+    <span id="updateBannerNotes"></span><br>
+    <button id="updateBtnOK" style="margin:6px 8px 6px auto; padding:6px 12px; font-size:0.88rem; font-weight:700;">موافق (OK)</button>
+    <button id="updateBtnBack" style="padding:6px 12px; font-size:0.88rem; font-weight:700;">خلف (Back)</button>
+  </div>
+
+  <!-- Modal الإعدادات -->
   <div id="settingsModal" class="overlay modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-dialog">
       <div class="modal-header">
         <h2 id="settingsTitle" class="modal-title">إعدادات الشاشة</h2>
         <button type="button" id="closeSettingsBtn" class="modal-close-btn" aria-label="إغلاق">×</button>
       </div>
-
       <div class="modal-tabs" role="tablist" aria-label="أقسام الإعدادات">
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="general">عام والمدينة</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="iqama">الإقامة</button>
@@ -186,9 +189,8 @@
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="clock">الساعة والتقويم</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="display">العرض والثيم</button>
       </div>
-
       <div class="modal-body">
-        <!-- Tab 1: General & City -->
+        <!-- Tab 1: عام والمدينة -->
         <div class="tab-panel active" data-panel="general">
           <div class="form-grid">
             <div class="form-group">
@@ -225,22 +227,22 @@
               </select>
             </div>
           </div>
-          <p id="methodNoteText" class="panel-note">حساب متوافق مع وزارة الأوقاف المغربية (فجر 19° • عشاء 17° • مالكي)</p>
+          <p id="methodNoteText" class="panel-note">حساب متوافق مع وزارة الأوقاف المغربی (فجر 19° • عشاء 17° • مالكي)</p>
         </div>
 
-        <!-- Tab 2: Iqama -->
+        <!-- Tab 2: إقامہ -->
         <div class="tab-panel" data-panel="iqama" hidden>
           <p id="iqamaHintText" class="panel-hint">حدد مدة الانتظار بالدقائق بين الأذان والإقامة لكل صلاة.</p>
           <div id="iqamaControls" class="stepper-grid"></div>
         </div>
 
-        <!-- Tab 3: Per-Prayer Adjustments -->
+        <!-- Tab 3: تعديل المواقيت -->
         <div class="tab-panel" data-panel="adjust" hidden>
           <p id="adjustHintText" class="panel-hint">يمكنك إضافة أو إنقاص دقائق لكل صلاة لمطابقة جدول وزارة الأوقاف أو المسجد المحلي.</p>
           <div id="adjustControls" class="stepper-grid"></div>
         </div>
 
-        <!-- Tab 4: Clock & Calendar / RTC -->
+        <!-- Tab 4: الساعة والتقويم -->
         <div class="tab-panel" data-panel="clock" hidden>
           <div class="form-grid">
             <div class="toggle-card">
@@ -249,7 +251,7 @@
             </div>
             <div class="toggle-card">
               <span id="lblShowSeconds">إظهار الثواني</span>
-              <button type="button" id="toggleShowSeconds" class="toggle-btn" role="switch" aria-checked="true">مفعّل</button>
+              <button type="button" id="toggleShowSeconds" class="toggle-btn" role="switch" aria-checked="true">مفعَّل</button>
             </div>
           </div>
           <div id="clockSteppers" class="stepper-grid" style="margin-top: 16px;"></div>
@@ -258,7 +260,7 @@
           </div>
         </div>
 
-        <!-- Tab 5: Display & Theme -->
+        <!-- Tab 5: العرض والثقافة -->
         <div class="tab-panel" data-panel="display" hidden>
           <div class="form-group">
             <label id="lblTheme">الثيم (الألوان)</label>
@@ -281,15 +283,15 @@
           <div class="form-grid" style="margin-top: 14px;">
             <div class="toggle-card">
               <span id="lblKeepScreenOn">منع إطفاء الشاشة (Wake Lock)</span>
-              <button type="button" id="toggleKeepScreenOn" class="toggle-btn" role="switch" aria-checked="true">مفعّل</button>
+              <button type="button" id="toggleKeepScreenOn" class="toggle-btn" role="switch" aria-checked="true">مفعَّل</button>
             </div>
             <div class="toggle-card">
               <span id="lblDimAtNight">تخفيف السطوع تلقائياً ليلاً</span>
-              <button type="button" id="toggleDimAtNight" class="toggle-btn" role="switch" aria-checked="false">معطّل</button>
+              <button type="button" id="toggleDimAtNight" class="toggle-btn" role="switch" aria-checked="false">معطَّل</button>
             </div>
             <div class="toggle-card">
               <span id="lblEnableSound">تنبيه صوتي هادئ عند الأذان</span>
-              <button type="button" id="toggleEnableSound" class="toggle-btn" role="switch" aria-checked="false">معطّل</button>
+              <button type="button" id="toggleEnableSound" class="toggle-btn" role="switch" aria-checked="false">معطَّل</button>
             </div>
             <div class="form-group">
               <label for="contentModeSelect" id="lblContentMode">المحتوى الإيماني المعروض</label>
@@ -309,7 +311,6 @@
           </div>
         </div>
       </div>
-
       <div class="modal-footer">
         <button type="button" id="resetSettingsBtn" class="btn btn-danger">استعادة الافتراضي</button>
         <div class="footer-right">
@@ -320,48 +321,24 @@
     </div>
   </div>
 
-  <!-- Toast Banner -->
-  <div id="toastBanner" class="toast-banner" hidden role="status" aria-live="polite"></div>
-
-  <script src="./js/storage.js"></script>
-  <script src="./js/i18n.js"></script>
-  <script src="./js/prayer-times.js"></script>
-  <script src="./js/wakelock.js"></script>
-  <script src="./js/cities-data.js"></script>
-  <script src="./js/dpad.js"></script>
-  <script src="./js/app.js"></script>
-  <script src="./js/updater.js"></script>
-  <!-- Global error handler for Android TV WebView -->
+  <!-- صفحة الخطأ -->
   <script>
-    // Show error banner if any uncaught exception occurs during init
+    // Show error banner with stack trace if any uncaught exception occurs during init
     window.onerror = function(msg, url, line, col, error) {
       const banner = document.getElementById('errorBanner');
       const msgEl = document.getElementById('errorMessage');
+      const stackEl = document.getElementById('errorStack');
       if (banner && msgEl) {
         msgEl.textContent = error ? error.message : msg;
-        banner.style.display = 'block';
-        // Retry button - reload the page
-        document.getElementById('errorRetry').onclick = () => location.reload();
+        // Show full stack trace on screen
+        if (stackEl) {
+          stackEl.innerHTML = error ? (error.stack || '') : '';
+          banner.style.display = 'block';
+        }
       }
       // Prevent default error dialog
       return true;
     };
-
-    // Wrap the entire app initialization in try/catch
-    document.addEventListener('DOMContentLoaded', function() {
-      try {
-        // Already initialized by app.js
-      } catch (e) {
-        console.error('Init error stack:', e.stack);
-        const banner = document.getElementById('errorBanner');
-        const msgEl = document.getElementById('errorMessage');
-        if (banner && msgEl) {
-          // Show both message and stack trace on screen
-          msgEl.innerHTML = 'Initialization error: ' + e.message + '<br><br>' + (e.stack || '');
-          banner.style.display = 'block';
-        }
-      }
-    });
   </script>
 
   <script>

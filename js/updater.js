@@ -16,7 +16,7 @@
   // UI elements
   let updateBanner = null;
   let updateTitle = null;
-  let updateMessage = null;
+  let updateNotes = null;
   let btnUpdate = null;
   let btnSkip = null;
 
@@ -174,17 +174,30 @@
     }
   }
 
-  // Expose public methods for external calling
-  window.TawkitUpdater = {
-    checkForUpdates,
-    // Manual check trigger from settings
-    checkNow: checkForUpdates,
-    // Get current app version info
-    getCurrentVersion: () => ({
+  /**
+   * Manual update check trigger from settings
+   */
+  function checkNow() {
+    checkForUpdates();
+  }
+
+  /**
+   * Get current app version info
+   * @returns {{version: string, build: number, url: string}}
+   */
+  function getCurrentVersion() {
+    return {
       version: APP_VERSION,
       build: APP_BUILD,
       url: VERSION_URL
-    })
+    };
+  }
+
+  // Expose public methods for external calling
+  window.TawkitUpdater = {
+    checkForUpdates,
+    checkNow,
+    getCurrentVersion
   };
 
   // Auto-check on DOMContentLoaded if network seems available
@@ -196,7 +209,7 @@
       try {
         checkForUpdates();
       } catch (e) {
-        // Ignore any errors during auto-check
+        // Ignore errors during auto-check
       }
     }, 1000);
   }

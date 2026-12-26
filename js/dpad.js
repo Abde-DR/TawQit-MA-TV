@@ -1,4 +1,4 @@
-/* Tawkit-MA � TV Remote / D-Pad & Keyboard Navigation Manager
+﻿/* Tawkit-MA — TV Remote / D-Pad & Keyboard Navigation Manager
  * Handles ArrowUp / ArrowDown / ArrowLeft / ArrowRight, Enter/OK, Escape/Back.
  * Also handles Android TV keyCode mappings: 19=DPAD_UP, 20=DPAD_DOWN, 21=DPAD_LEFT, 22=DPAD_RIGHT,
  * 23=BACK, 66=ENTER, 4=NAVIGATION_HOME.
@@ -191,3 +191,4 @@
     getFocusableItems
   };
 })(window);
+

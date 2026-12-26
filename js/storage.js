@@ -93,8 +93,18 @@
     try {
       const saved = global.localStorage.getItem(STORAGE_KEY);
       if (!saved) return deepClone(DEFAULT_SETTINGS);
-      return normalize(JSON.parse(saved));
+      let parsed;
+      try {
+        parsed = JSON.parse(saved);
+      } catch (e) {
+        // Corrupted localStorage data - reset to defaults
+        console.error('Step 2.1 ERROR: Failed to parse localStorage data, resetting:', e.message);
+        global.localStorage.removeItem(STORAGE_KEY);
+        return deepClone(DEFAULT_SETTINGS);
+      }
+      return normalize(parsed);
     } catch (e) {
+      console.error('Step 2.2 ERROR in normalize after parse:', e.stack);
       return deepClone(DEFAULT_SETTINGS);
     }
   }

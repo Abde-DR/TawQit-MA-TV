@@ -21,7 +21,14 @@
       xhr.timeout = 5000;
       xhr.onload = () => {
         try {
-          const data = JSON.parse(xhr.responseText);
+          let data;
+          try {
+            data = JSON.parse(xhr.responseText);
+          } catch (e) {
+            // Invalid JSON response - ignore
+            console.error('Step 3 ERROR: Failed to parse JSON response:', e.message);
+            return;
+          }
           if (data && data.version) {
             showNotification(data.version);
           }

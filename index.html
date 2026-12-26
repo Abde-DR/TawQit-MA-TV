@@ -158,15 +158,6 @@
   <script src="./js/app.js"></script>
   <script src="./js/updater.js"></script>
 
-  <!-- ===== خطأ غير متوقع ===== -->
-  <div id="errorBanner" class="overlay" style="display:none; background:#e05a5a; color:#fff; padding:16px; text-align:center; position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:3000; min-width:280px; word-wrap:break-word;">
-    <strong id="errorTitle">Error initializing TawQit-MA</strong>
-    <div id="errorMessage" style="margin-top:8px; font-size:0.9rem; line-height:1.4;"></div>
-    <br>
-    <button id="errorRetry" class="btn btn-primary" style="margin-top:8px;">Retry</button>
-    <div id="errorStack" style="margin-top:12px; font-size:0.75rem; color:#ffd166; background:#0a141d; padding:10px; border-radius:6px; overflow:auto; max-height:200px; text-align:left;"></div>
-  </div>
-
   <!-- تنبيه التحديث -->
   <div id="updateBanner" class="overlay" style="display:none; background:var(--accent); color:var(--accent-text); padding:14px 20px; border-radius:var(--radius-sm); font-size:clamp(0.85rem, 2vw, 1rem); font-weight:700; text-align:center; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:2000; min-width:260px; word-wrap:break-word;">
     <strong id="updateBannerTitle">تطبيق TawQit-MA: يوجد تحديث جديد متاح</strong><br>
@@ -336,11 +327,6 @@
           banner.style.display = 'block';
         }
       }
-      // Prevent default error dialog
-      return true;
-    };
-  </script>
-
   <script>
     // Initialize update check UI elements
     document.addEventListener('DOMContentLoaded', () => {

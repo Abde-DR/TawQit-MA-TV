@@ -988,8 +988,21 @@
   }
 
   async function init() {
-    applyThemeAndDirection(settings);
-    bindEvents();
+    // Step 1: Apply theme and direction
+    try {
+      applyThemeAndDirection(settings);
+      console.log('Step 1 OK: applyThemeAndDirection');
+    } catch (e) {
+      console.error('Step 1 ERROR in applyThemeAndDirection:', e.stack);
+    }
+
+    // Step 2: Bind events
+    try {
+      bindEvents();
+      console.log('Step 2 OK: bindEvents');
+    } catch (e) {
+      console.error('Step 2 ERROR in bindEvents:', e.stack);
+    }
 
     // Ensure D-Pad initializes independently even if prayer calculation has issues
     try {
@@ -1013,8 +1026,9 @@
           event.preventDefault();
         }
       });
-      console.error('DPad init error:', e.stack);
+      console.error('Step 3 ERROR: DPad init failed:', e.stack);
     }
+    console.log('Step 3 OK: DPad init completed');
 
     // Initialize WakeLock with error handling
     try {
@@ -1023,18 +1037,52 @@
         updateWakeBadge();
       });
     } catch (e) {
-      console.error('WakeLock init error:', e.stack);
+      console.error('Step 4 ERROR: WakeLock init failed:', e.stack);
       // Continue without wake lock - screen may turn off
       wakeActive = false;
       updateWakeBadge();
     }
+    console.log('Step 4 OK: WakeLock init completed');
 
-    await loadJsonData();
-    cachedDayKey = '';
-    renderStaticTexts(settings);
-    tick(false);
-    setInterval(() => tick(false), 1000);
-    registerServiceWorker();
+    // Step 5: Load JSON data (with embedded fallback)
+    try {
+      await loadJsonData();
+      console.log('Step 5 OK: loadJsonData');
+    } catch (e) {
+      console.error('Step 5 ERROR: loadJsonData failed:', e.stack);
+    }
+
+    // Step 6: Reset cached data and render static texts
+    try {
+      cachedDayKey = '';
+      renderStaticTexts(settings);
+      console.log('Step 6 OK: renderStaticTexts');
+    } catch (e) {
+      console.error('Step 6 ERROR: renderStaticTexts failed:', e.stack);
+    }
+
+    // Step 7: Start the tick loop
+    try {
+      tick(false);
+      console.log('Step 7 OK: tick started');
+    } catch (e) {
+      console.error('Step 7 ERROR: tick failed:', e.stack);
+    }
+
+    try {
+      setInterval(() => tick(false), 1000);
+      console.log('Step 8 OK: setInterval started');
+    } catch (e) {
+      console.error('Step 8 ERROR: setInterval failed:', e.stack);
+    }
+
+    // Step 9: Register service worker
+    try {
+      registerServiceWorker();
+      console.log('Step 9 OK: registerServiceWorker');
+    } catch (e) {
+      console.error('Step 9 ERROR: registerServiceWorker failed:', e.stack);
+    }
   }
 
   if (document.readyState === 'loading') {

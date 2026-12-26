@@ -1007,12 +1007,21 @@
           event.preventDefault();
         }
       });
+      console.error('DPad init error:', e.stack);
     }
 
-    WakeLock.init(settings.keepScreenOn, (active) => {
-      wakeActive = active;
+    // Initialize WakeLock with error handling
+    try {
+      WakeLock.init(settings.keepScreenOn, (active) => {
+        wakeActive = active;
+        updateWakeBadge();
+      });
+    } catch (e) {
+      console.error('WakeLock init error:', e.stack);
+      // Continue without wake lock - screen may turn off
+      wakeActive = false;
       updateWakeBadge();
-    });
+    }
 
     await loadJsonData();
     cachedDayKey = '';

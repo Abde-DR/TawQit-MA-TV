@@ -352,10 +352,12 @@
       try {
         // Already initialized by app.js
       } catch (e) {
+        console.error('Init error stack:', e.stack);
         const banner = document.getElementById('errorBanner');
         const msgEl = document.getElementById('errorMessage');
         if (banner && msgEl) {
-          msgEl.textContent = 'Initialization error: ' + e.message;
+          // Show both message and stack trace on screen
+          msgEl.innerHTML = 'Initialization error: ' + e.message + '<br><br>' + (e.stack || '');
           banner.style.display = 'block';
         }
       }

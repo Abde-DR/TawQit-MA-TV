@@ -27,6 +27,14 @@
     <button id="errorRetry" class="btn btn-primary" style="margin-top:8px;">Retry</button>
   </div>
 
+  <!-- Update notification banner - D-Pad compatible -->
+  <div id="updateBanner" class="overlay" style="display:none; background:var(--accent); color:var(--accent-text); padding:14px 20px; border-radius:var(--radius-sm); font-size:clamp(0.85rem, 2vw, 1rem); font-weight:700; text-align:center; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:2000; min-width:260px; word-wrap:break-word;">
+    <strong id="updateBannerTitle">يوجد تحديث جديد متاح</strong><br>
+    <span id="updateBannerNotes"></span><br>
+    <button id="updateBtnOK" style="margin:6px 8px 6px auto; padding:6px 12px; font-size:0.88rem; font-weight:700;">موافق (OK)</button>
+    <button id="updateBtnBack" style="padding:6px 12px; font-size:0.88rem; font-weight:700;">خلف (Back)</button>
+  </div>
+
   <div class="app-shell" id="appShell">
     <!-- Top Header -->
     <header class="topbar">
@@ -204,6 +212,11 @@
               </div>
             </div>
             <div class="form-group">
+              <label id="lblCurrentVersion">التطبيق</label>
+              <span id="spanCurrentVersion" style="color:var(--text-secondary); font-size:0.88rem;">TawQit-MA v1.1.0</span>
+              <button type="button" id="btnCheckUpdate" class="btn btn-secondary" style="margin-left:8px; font-size:0.85rem;">التحقق من تحديث</button>
+            </div>
+            <div class="form-group">
               <label for="tzSelect" id="lblTimezone">التوقيت الزمني (المغرب)</label>
               <select id="tzSelect" class="form-control">
                 <option value="gmt1">GMT+1 (القانوني)</option>
@@ -317,6 +330,7 @@
   <script src="./js/cities-data.js"></script>
   <script src="./js/dpad.js"></script>
   <script src="./js/app.js"></script>
+  <script src="./js/updater.js"></script>
   <!-- Global error handler for Android TV WebView -->
   <script>
     // Show error banner if any uncaught exception occurs during init
@@ -346,6 +360,99 @@
         }
       }
     });
+  </script>
+
+  <script>
+    // Initialize update check UI elements
+    document.addEventListener('DOMContentLoaded', () => {
+      // Show current version in settings
+      const currentVersion = '${APP_VERSION || '1.1.0'}';
+      const spanEl = document.getElementById('spanCurrentVersion');
+      if (spanEl) {
+        spanEl.textContent = 'TawQit-MA v' + currentVersion;
+      }
+
+      // Check for updates button in settings
+      const checkBtn = document.getElementById('btnCheckUpdate');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => {
+          // Call the updater check
+          if (window.TawkitUpdater && window.TawkitUpdater.checkForUpdates) {
+            window.TawkitUpdater.checkForUpdates();
+          } else {
+            // Fallback: simple fetch
+            checkUpdatesFallback();
+          }
+        });
+      }
+
+      // Initialize the auto-check (if online)
+      if (navigator.onLine) {
+        setTimeout(() => {
+          try {
+            if (window.TawkitUpdater && window.TawkitUpdater.checkForUpdates) {
+              window.TawkitUpdater.checkForUpdates();
+            }
+          } catch (e) {
+            // Ignore errors
+          }
+        }, 1500);
+      }
+    });
+
+    // Fallback simple check function
+    function checkUpdatesFallback() {
+      try {
+        const xhr = new XMLHttpRequest();
+        xhr.timeout = 5000;
+        xhr.ontimeout = () => {};
+        xhr.onerror = () => {};
+        xhr.onload = () => {
+          try {
+            const data = JSON.parse(xhr.responseText);
+            if (data && data.version && data.version !== '${APP_VERSION || '1.1.0'}') {
+              // Show update notification
+              showUpdateNotification(data.version, data.notes || '');
+            }
+          } catch (e) {
+            // Ignore
+          }
+        };
+        xhr.open('GET', 'https://raw.githubusercontent.com/Abde-DR/TawQit-MA-TV/main/version.json');
+        xhr.send();
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    // Helper to show update notification (same logic as updater.js)
+    function showUpdateNotification(version, notes) {
+      const banner = document.getElementById('updateBanner');
+      const titleEl = document.getElementById('updateBannerTitle');
+      const notesEl = document.getElementById('updateBannerNotes');
+      const btnOK = document.getElementById('updateBtnOK');
+      const btnBack = document.getElementById('updateBtnBack');
+
+      if (!banner) return;
+
+      titleEl.textContent = 'يوجد تحديث جديد متاح (الإصدار ' + version + ')';
+      notesEl.textContent = notes || '';
+      banner.style.display = 'block';
+
+      if (btnOK) {
+        btnOK.onclick = () => {
+          window.open('https://raw.githubusercontent.com/Abde-DR/TawQit-MA-TV/main/version.json', '_blank');
+          setTimeout(() => {
+            banner.style.display = 'none';
+          }, 2000);
+        };
+      }
+      if (btnBack) {
+        btnBack.onclick = () => {
+          banner.style.display = 'none';
+        };
+      }
+    }
   </script>
 </body>
 </html>

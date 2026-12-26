@@ -109,7 +109,6 @@
     const dir = (key === 'ArrowDown' || key === 'ArrowRight' || key === '20' || key === '22') ? 1 : -1;
     const nextIdx = (idx + dir + items.length) % items.length;
     items[nextIdx].focus();
-    }
   }
 
   function init(callbacks) {

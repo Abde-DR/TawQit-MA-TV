@@ -87,22 +87,21 @@ self.addEventListener('fetch', (event) => {
       })
     );
     // For other assets (images, data, fonts) - Cache First
-    else {
-      event.respondWith(
-        caches.match(req).then((cached) => {
-          if (cached) return cached;
-          return fetch(req).then((response) => {
-            if (!response || response.status !== 200) return response;
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-            return response;
-          }).catch(() => {
-            return new Response('', { status: 503, statusText: 'Offline' });
-          });
-        })
-      );
-    }
-  });
+  } else {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((response) => {
+          if (!response || response.status !== 200) return response;
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          return response;
+        }).catch(() => {
+          return new Response('', { status: 503, statusText: 'Offline' });
+        });
+      })
+    );
+  }
 });
 
 // Handle message from client (e.g., skip waiting)

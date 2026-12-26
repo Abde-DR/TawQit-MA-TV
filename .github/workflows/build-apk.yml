@@ -30,6 +30,7 @@ jobs:
 
       - name: Prepare www directory & Add Android
         run: |
+          rm -rf www
           mkdir -p www
           cp -r index.html manifest.json sw.js css js data assets www/
           cp js/cities-data.js www/js/
